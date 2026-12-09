@@ -29,6 +29,7 @@ packages = ["src/sentinel"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra --strict-markers --strict-config"
+asyncio_default_fixture_loop_scope = "function"
 filterwarnings = [
   "error",
   "ignore:Using `httpx` with `starlette.testclient` is deprecated:DeprecationWarning",
