@@ -57,10 +57,14 @@ class EvidenceStore:
     def _connect(self) -> sqlite3.Connection:
         try:
             conn = sqlite3.connect(str(self.db_path), timeout=5.0, isolation_level=None)
+        except sqlite3.Error as exc:
+            raise EvidenceError(f"cannot open evidence database {self.db_path}: {exc}") from exc
+        try:
             conn.execute("PRAGMA journal_mode=WAL;")
             conn.execute("PRAGMA busy_timeout=5000;")
             return conn
         except sqlite3.Error as exc:
+            conn.close()
             raise EvidenceError(f"cannot open evidence database {self.db_path}: {exc}") from exc
 
     def _init_db(self) -> None:
