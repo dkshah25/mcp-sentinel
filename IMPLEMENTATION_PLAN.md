@@ -17,7 +17,7 @@ recorded in DEVELOPMENT_LOG.md. Global gate: `pytest && ruff check . && ruff for
 - AC8: canonical JSON + sha256 helper deterministic.
 - AC9: pytest, ruff, mypy-strict all pass.
 
-## Phase 2 — Policy engine
+## Phase 2 — Policy engine  [IN PROGRESS: AC1-6, AC8 done; AC7 open]
 - AC1: YAML policy schema (pydantic) with version, default decision, rules (allow/deny/require_approval, log flag).
 - AC2: matching on server, tool (exact/glob), argument constraints (equals/regex/in/max_length), path constraints.
 - AC3: path rules use canonicalization (`..`, symlinks, percent-encoding, null bytes, case on case-insensitive FS flagged); no string-prefix checks; tests for each.

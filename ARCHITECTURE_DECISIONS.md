@@ -47,3 +47,19 @@ redactor. Configuration refuses stdout as a log stream.
 ## ADR-009 Loopback-only API by default
 `api.host` must be loopback unless `api.allow_remote: true` is set explicitly. State-changing API
 operations will additionally require a per-install token (Phase 9).
+
+## ADR-010 Path constraints: restrictive rules use ANY interpretation, permissive rules use ALL
+The tool receiving a path may decode/normalize it differently than the gateway (percent-decoding,
+backslashes, NFKC, `~`). `policy/paths.py` computes a bounded set of interpretations.
+`deny`/`require_approval` rules match if ANY interpretation satisfies the constraint; `allow` rules
+require ALL interpretations to. Unprovable paths (relative without `path_base`, Windows drives,
+non-strings) count as "not within". `path_not_within` is rejected in allow rules. NUL bytes or
+over-long paths raise -> fail-closed DENY/EVALUATION_ERROR. Containment is component-wise.
+
+## ADR-011 Policy version = human version + content hash
+`policy_version` in decisions is `"<version>@<sha256(canonical policy)[:12]>"`, so a decision
+identifies the exact policy content (needed for replay and policy diffing).
+
+## ADR-012 Precedence is order-independent
+All rules are evaluated; deny > require_approval > allow > default regardless of file order.
+`regex` is fullmatch (safe for allow rules); `regex_search` is for substring detection in deny rules.

@@ -1,18 +1,24 @@
 # Task Backlog
 
-## In progress / next
-- [ ] P2: policy schema + loader (`sentinel/policy/schema.py`)
-- [ ] P2: path canonicalization (`paths.py`) incl. traversal, symlink, encoding, null-byte tests
-- [ ] P2: evaluator with precedence deny > require_approval > allow > default; fail-closed
-- [ ] P2: validate / test-runner / diff / mutation library functions
-- [ ] P2: example policies in `policies/examples/`, JSON schema in `policies/schemas/`
+## Next (Phase 2 AC7)
+- [ ] `policy/testing.py` YAML test-case runner + tests
+- [ ] `policy/diff.py` rule diff + decision diff + tests
+- [ ] `policy/mutation.py` mutation testing + tests
+- [ ] `policies/examples/` (>=2) with passing case files; `policies/schemas/policy.schema.json`
+- [ ] Mark Phase 2 DONE
 
-## Later phases
-See IMPLEMENTATION_PLAN.md (Phases 3-11).
+## Phase 3+ (see IMPLEMENTATION_PLAN.md)
+- [ ] Gateway stdio (JSON-RPC layer, both protocol eras per ADR-002)
+
+## Deferred / ideas
+- [ ] `inspection/`: sensitive-operation detection + prompt-injection risk signals (heuristic,
+      never overriding deterministic rules)
+- [ ] Streamable HTTP transport (post-stdio)
+- [ ] Optional signed checkpoints for evidence
 
 ## Docs debt
 - [ ] CONTRIBUTING.md, SECURITY.md, CODE_OF_CONDUCT.md, CHANGELOG.md (Phase 10)
 - [ ] Verify npm works in sandbox before Phase 9
 
 ## Done
-- [x] Phase 0, Phase 1 (see PROJECT_STATE.md)
+- [x] Phase 0, Phase 1, Phase 2a (schema, loader, paths, engine)
