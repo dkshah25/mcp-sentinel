@@ -122,12 +122,21 @@ def test_path_base_and_home_make_relative_paths_provable() -> None:
     assert ev(e, path="~/x") is Decision.ALLOW
 
 
+def _symlink_or_skip(src: Path, dst: Path) -> None:
+    try:
+        os.symlink(src, dst)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("OS does not permit unprivileged symlinks")
+        raise
+
+
 def test_symlink_escape_blocked_only_when_resolving(tmp_path: Path) -> None:
     root, outside = tmp_path / "root", tmp_path / "outside"
     root.mkdir()
     outside.mkdir()
     (outside / "secret").write_text("s")
-    os.symlink(outside, root / "escape")
+    _symlink_or_skip(outside, root / "escape")
     target = str(root / "escape" / "secret")
     assert ev(allow_engine(str(root), symlinks=True), path=target) is Decision.DENY
     # Documented limitation: without symlink resolution the lexical path looks inside the root.
@@ -139,6 +148,6 @@ def test_symlinked_root_itself_is_resolved(tmp_path: Path) -> None:
     real.mkdir()
     (real / "f").write_text("x")
     link = tmp_path / "link"
-    os.symlink(real, link)
+    _symlink_or_skip(real, link)
     assert ev(allow_engine(str(link), symlinks=True), path=str(real / "f")) is Decision.ALLOW
     assert ev(allow_engine(str(link), symlinks=True), path=str(link / "f")) is Decision.ALLOW

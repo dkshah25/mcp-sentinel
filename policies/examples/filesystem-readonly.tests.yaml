@@ -1,0 +1,50 @@
+cases:
+  - name: allow reading normal source file
+    call:
+      server: filesystem
+      tool: read_file
+      arguments:
+        path: /repo/src/app.py
+    expect:
+      decision: allow
+      rule: allow-read-ops
+      reason: ALLOW_RULE
+
+  - name: allow listing directory
+    call:
+      server: filesystem
+      tool: list_directory
+      arguments:
+        path: /repo/src
+    expect:
+      decision: allow
+      rule: allow-read-ops
+
+  - name: deny reading .env file
+    call:
+      server: filesystem
+      tool: read_file
+      arguments:
+        path: /repo/.env
+    expect:
+      decision: deny
+      rule: deny-sensitive-files
+      reason: ARGUMENT_VIOLATION
+
+  - name: deny write_file
+    call:
+      server: filesystem
+      tool: write_file
+      arguments:
+        path: /repo/out.txt
+    expect:
+      decision: deny
+      rule: deny-write-ops
+
+  - name: default deny unknown server
+    call:
+      server: shell
+      tool: run_command
+    expect:
+      decision: deny
+      reason: DEFAULT_DENY

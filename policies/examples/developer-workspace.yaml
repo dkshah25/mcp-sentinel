@@ -1,0 +1,32 @@
+schema_version: 1
+version: "1.0.0"
+default: deny
+rules:
+  - id: allow-git-read
+    effect: allow
+    match:
+      server: git
+      tool:
+        - git_status
+        - git_diff
+        - git_log
+  - id: approve-git-write
+    effect: require_approval
+    match:
+      server: git
+      tool:
+        - git_commit
+        - git_push
+  - id: deny-destructive-shell
+    effect: deny
+    match:
+      server: shell
+      tool: exec
+      arguments:
+        command:
+          regex_search: "(rm\\s+-rf|mkfs|dd\\s+if=)"
+  - id: approve-shell-exec
+    effect: require_approval
+    match:
+      server: shell
+      tool: exec

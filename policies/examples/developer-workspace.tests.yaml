@@ -1,0 +1,47 @@
+cases:
+  - name: allow git status
+    call:
+      server: git
+      tool: git_status
+    expect:
+      decision: allow
+      rule: allow-git-read
+
+  - name: require approval for git push
+    call:
+      server: git
+      tool: git_push
+    expect:
+      decision: require_approval
+      rule: approve-git-write
+      reason: APPROVAL_RULE
+
+  - name: deny destructive shell rm -rf
+    call:
+      server: shell
+      tool: exec
+      arguments:
+        command: "rm -rf /"
+    expect:
+      decision: deny
+      rule: deny-destructive-shell
+      reason: ARGUMENT_VIOLATION
+
+  - name: require approval for safe shell exec
+    call:
+      server: shell
+      tool: exec
+      arguments:
+        command: "pytest -q"
+    expect:
+      decision: require_approval
+      rule: approve-shell-exec
+      reason: APPROVAL_RULE
+
+  - name: default deny unknown tool
+    call:
+      server: db
+      tool: drop_table
+    expect:
+      decision: deny
+      reason: DEFAULT_DENY

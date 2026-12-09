@@ -1,0 +1,31 @@
+schema_version: 1
+version: "1.0.0"
+default: deny
+rules:
+  - id: deny-sensitive-files
+    effect: deny
+    description: "Block access to .env, SSH keys, and shadow/passwd files."
+    match:
+      server: filesystem
+      tool: "*"
+      arguments:
+        path:
+          regex_search: "(\\.env($|\\.)|id_rsa|/etc/shadow|/etc/passwd)"
+  - id: allow-read-ops
+    effect: allow
+    description: "Allow read-only filesystem operations."
+    match:
+      server: filesystem
+      tool:
+        - read_file
+        - list_directory
+        - search_files
+  - id: deny-write-ops
+    effect: deny
+    description: "Explicitly deny mutating filesystem operations."
+    match:
+      server: filesystem
+      tool:
+        - write_file
+        - delete_file
+        - move_file

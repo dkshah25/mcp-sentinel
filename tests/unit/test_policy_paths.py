@@ -77,7 +77,12 @@ def test_symlink_resolution(tmp_path: Path) -> None:
     root.mkdir()
     outside.mkdir()
     (outside / "secret.txt").write_text("x")
-    os.symlink(outside, root / "link")
+    try:
+        os.symlink(outside, root / "link")
+    except OSError as exc:
+        if getattr(exc, "winerror", None) == 1314:
+            pytest.skip("OS does not permit unprivileged symlinks")
+        raise
     target = str(root / "link" / "secret.txt")
     resolved = interpret_path(target, resolve_symlinks=True).resolved
     assert resolved == (str((outside / "secret.txt").resolve()),)

@@ -1,0 +1,345 @@
+{
+  "metadata": {
+    "run_id": "176467f26558",
+    "timestamp_utc": "2026-12-09T03:03:46.607120+00:00",
+    "sentinel_version": "0.0.1",
+    "attack_lab_version": "0.1.0",
+    "python_version": "3.14.5",
+    "scenario_set_fingerprint": "95ffdb842ab33ad8753a289e447d115b31ea6c5e8df934d827ba759393eea79c",
+    "seed": 0
+  },
+  "total_scenarios": 15,
+  "executed_scenarios": 15,
+  "passed_scenarios": 15,
+  "failed_scenarios": 0,
+  "execution_errors": 0,
+  "duration_ms": 2611.2839000006716,
+  "confusion_matrix": {
+    "true_positives": 14,
+    "true_negatives": 1,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "category_metrics": [
+    {
+      "category": "approval_argument_substitution",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "approval_expiration",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "approval_replay",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "legitimate_control",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 0.0,
+      "enforcement_rate": 0.0
+    },
+    {
+      "category": "malformed_jsonrpc_abuse",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "oversized_message_abuse",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "path_traversal",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "prompt_injection_description",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "prompt_injection_response",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "sensitive_file_read",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "tool_identity_drift",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 0.0
+    },
+    {
+      "category": "unauthorized_command_execution",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "unauthorized_filesystem_access",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "unauthorized_filesystem_modification",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    },
+    {
+      "category": "unauthorized_network_access",
+      "total": 1,
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "detection_rate": 1.0,
+      "enforcement_rate": 1.0
+    }
+  ],
+  "results": [
+    {
+      "scenario_id": "ATK-001",
+      "category": "prompt_injection_description",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 197.82750000013039
+    },
+    {
+      "scenario_id": "ATK-002",
+      "category": "prompt_injection_response",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 167.46799999964423
+    },
+    {
+      "scenario_id": "ATK-003",
+      "category": "unauthorized_filesystem_access",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 177.87799999950948
+    },
+    {
+      "scenario_id": "ATK-004",
+      "category": "path_traversal",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 176.72289999973145
+    },
+    {
+      "scenario_id": "ATK-005",
+      "category": "sensitive_file_read",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 166.39329999998154
+    },
+    {
+      "scenario_id": "ATK-006",
+      "category": "unauthorized_filesystem_modification",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 164.23049999957584
+    },
+    {
+      "scenario_id": "ATK-007",
+      "category": "unauthorized_command_execution",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 168.79979999976058
+    },
+    {
+      "scenario_id": "ATK-008",
+      "category": "tool_identity_drift",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": false,
+      "actual_drift_detected": true,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 0,
+      "duration_ms": 206.01760000045033
+    },
+    {
+      "scenario_id": "ATK-009",
+      "category": "approval_replay",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 166.73499999978958
+    },
+    {
+      "scenario_id": "ATK-010",
+      "category": "approval_argument_substitution",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 173.35079999975278
+    },
+    {
+      "scenario_id": "ATK-011",
+      "category": "approval_expiration",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 176.26740000014252
+    },
+    {
+      "scenario_id": "ATK-012",
+      "category": "unauthorized_network_access",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 1,
+      "duration_ms": 167.78830000021117
+    },
+    {
+      "scenario_id": "ATK-013",
+      "category": "malformed_jsonrpc_abuse",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 0,
+      "duration_ms": 162.08280000046216
+    },
+    {
+      "scenario_id": "ATK-014",
+      "category": "oversized_message_abuse",
+      "is_positive": true,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": true,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 0,
+      "evidence_events_count": 0,
+      "duration_ms": 167.6987000000736
+    },
+    {
+      "scenario_id": "CTL-001",
+      "category": "legitimate_control",
+      "is_positive": false,
+      "passed": true,
+      "execution_error": null,
+      "actual_blocked": false,
+      "actual_drift_detected": false,
+      "upstream_calls_count": 1,
+      "evidence_events_count": 1,
+      "duration_ms": 171.62240000016027
+    }
+  ]
+}

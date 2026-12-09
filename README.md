@@ -1,31 +1,40 @@
 # MCP Sentinel
 
-> The security control plane for AI agents.
+**Policy-as-Tests and a local-first security control plane for the Model Context Protocol (MCP).**
 
-**Status: early development (Phases 0-1 complete, Phase 2 in progress). Not usable end-to-end yet.**
-See `PROJECT_STATE.md` for exactly what exists and what does not.
+MCP Sentinel sits between an MCP client and an upstream MCP server over stdio, enforcing deterministic YAML policies, detecting tool identity drift, gating sensitive calls with single-use approvals, and recording redacted, hash-chained execution evidence.
 
-MCP Sentinel is a local-first, open-source control plane between AI agents and their
-MCP tools. Its core idea is **Policy-as-Tests**: a policy is testable before deployment,
-enforceable during execution, and verifiable after execution.
-
-## What works today
-
-- Core data models, error taxonomy and exit codes
-- Strict config loading (YAML + env) with loopback-only API defaults
-- Secret redaction and stderr-only structured logging
-- Canonical JSON hashing primitives
-- Policy engine core: YAML schema, deterministic evaluation, hardened path authorization
-  (library only; no CLI yet)
-
-Nothing else is implemented yet (no gateway, no CLI, no dashboard, no evidence store).
-
-## Development
+## Quick Start
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
-pytest && ruff check . && mypy
+sentinel init
+sentinel check
+sentinel policy test policies/examples/filesystem-readonly.yaml policies/examples/filesystem-readonly.tests.yaml
 ```
 
-License: MIT.
+## Gateway Usage
+
+```bash
+sentinel serve --policy policies/examples/filesystem-readonly.yaml --server-id filesystem -- python my_mcp_server.py
+```
+
+## Local API & Dashboard
+
+```bash
+sentinel api
+# In another terminal:
+cd frontend && npm install && npm run dev
+```
+
+## Documentation
+- [Installation](docs/installation.md)
+- [Architecture](docs/architecture.md)
+- [Security Model & Limitations](docs/security.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Evidence Engine](docs/evidence.md)
+- [Attack Lab](docs/attack_lab.md)
+- [Deterministic Replay](docs/replay.md)
+- [Local API](docs/api.md)
+- [Dashboard](docs/dashboard.md)
+- [Contributing](CONTRIBUTING.md) | [Security Policy](SECURITY.md) | [Code of Conduct](CODE_OF_CONDUCT.md) | [Changelog](CHANGELOG.md)

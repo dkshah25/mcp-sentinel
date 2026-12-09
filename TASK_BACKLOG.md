@@ -21,4 +21,13 @@
 - [ ] Verify npm works in sandbox before Phase 9
 
 ## Done
-- [x] Phase 0, Phase 1, Phase 2a (schema, loader, paths, engine)
+- [x] Phase 0, Phase 1, Phase 2 (schema, loader, paths, engine, testing, diff, mutation, examples, JSON schema)
+- [x] Phase 3 (stdio JSON-RPC gateway, framing, upstream process manager, protocol & security tests)
+- [x] Phase 4 (CLI: `init`, `check`, `inspect`, `serve`, `policy validate|test|diff`, README, integration tests)
+- [x] Phase 5 (Evidence: SQLite store, redaction, hash-chain verify, `trace list|show|verify`, `report export`, docs)
+- [x] Phase 6 (Identity & Approvals: `fingerprint_tool`, `IdentityStore`, atomic `ApprovalStore`, gateway & CLI integration)
+- [x] Phase 7 (Attack Lab: 14 attack categories + control, `run_benchmark`, `run_attack_mutations`, JSON/MD reports, CLI `attack`)
+- [x] Phase 8 (Replay: `PolicySnapshotStore`, read-only `replay_event`, decision diffs, JSON/MD reports, CLI `replay`, `docs/replay.md`)
+- [x] Phase 9 (API & Dashboard: FastAPI `/api/v1`, `TokenManager`, `sentinel api`, React+TS+Vite `frontend/`, `docs/{api,dashboard}.md`)
+- [x] Phase 10 (Skills & Docs: 4 `SKILL.md` skills, `docs/{installation,architecture,security,troubleshooting}.md`, governance files, `README.md`)
+- [x] Phase 11 (Hardening: `scripts/demo.py`, `docs/{security-audit,release-readiness,benchmark-results,compatibility,release-checklist}.md`)
