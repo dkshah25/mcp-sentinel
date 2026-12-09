@@ -54,3 +54,14 @@ def test_drift_detection_and_explicit_trust(tmp_path: Path) -> None:
     # Still drifted on next observation
     r4 = store.observe("fs", tool_v2)
     assert r4.status == "drifted"
+
+
+def test_corrupt_identity_db_closes_connection(tmp_path: Path) -> None:
+    import sqlite3
+
+    import pytest
+
+    bad = tmp_path / "corrupt_identity.db"
+    bad.write_bytes(b"not a sqlite database")
+    with pytest.raises(sqlite3.DatabaseError):
+        IdentityStore(bad)

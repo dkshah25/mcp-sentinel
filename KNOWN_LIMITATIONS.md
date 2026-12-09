@@ -12,6 +12,9 @@
 - **Redaction:** Key- and pattern-based; arbitrary unknown secret formats may not be detected.
 - **Replay:** Arguments redacted before evidence persistence appear as `[REDACTED]` and limit exact reconstruction.
 - **Dashboard:** Covers Overview, Policies, Evidence, Identities, Approvals, and Attack Lab; Replay and Reports remain CLI-only.
+- **Evidence persistence:** Best-effort at the gateway (`EvidenceError` is logged to `stderr` and does not block allowed calls), so the evidence trail is not guaranteed complete on disk/DB failure.
+- **Tool identity drift:** Detection and logging only; drift does not automatically block or require approval for subsequent calls.
+- **Windows token permissions:** `os.chmod(..., 0o600)` enforces mode `0600` on POSIX, whereas on Windows NTFS permissions rely on the parent directory's ACLs.
 - **Windows symlinks:** 3 `os.symlink` tests skip on Windows without Developer Mode (`WinError 1314`).
 
 ## Not Implemented

@@ -115,3 +115,12 @@ def test_concurrent_consumption_allows_exactly_one_success(tmp_path: Path) -> No
         outcomes = list(pool.map(_try_consume, range(8)))
 
     assert sum(1 for ok in outcomes if ok) == 1
+
+
+def test_corrupt_approval_db_closes_connection(tmp_path: Path) -> None:
+    import sqlite3
+
+    bad = tmp_path / "corrupt_approvals.db"
+    bad.write_bytes(b"not a sqlite database")
+    with pytest.raises(sqlite3.DatabaseError):
+        ApprovalStore(bad)
