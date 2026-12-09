@@ -98,7 +98,7 @@ class ApprovalStore:
         """Issue a new single-use approval bound to exact call + arguments + policy."""
         now = self._now()
         expires = now + timedelta(seconds=ttl_seconds)
-        approval_id = secrets.token_urlsafe(24)
+        approval_id = secrets.token_hex(24)
         args_hash = hash_json(arguments)
         now_iso = now.isoformat()
         exp_iso = expires.isoformat()
