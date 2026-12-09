@@ -10,6 +10,8 @@ from pathlib import Path
 
 from fastapi import Header, HTTPException, status
 
+from sentinel.core.errors import ConfigError
+
 
 class TokenManager:
     """Manages a locally persisted, cryptographically random API bearer token."""
@@ -20,8 +22,21 @@ class TokenManager:
         self._token = self._load_or_create()
 
     def _restrict_permissions(self) -> None:
-        with contextlib.suppress(OSError):
-            os.chmod(self.token_path, 0o600)
+        if os.name == "posix":
+            try:
+                os.chmod(self.token_path, 0o600)
+                mode = self.token_path.stat().st_mode & 0o077
+            except OSError as exc:
+                raise ConfigError(
+                    f"failed to restrict API token permissions on {self.token_path}: {exc}"
+                ) from exc
+            if mode != 0:
+                raise ConfigError(
+                    f"API token {self.token_path} has overly permissive mode {oct(mode)}"
+                )
+        else:
+            with contextlib.suppress(OSError):
+                os.chmod(self.token_path, 0o600)
 
     def _load_or_create(self) -> str:
         if self.token_path.exists():

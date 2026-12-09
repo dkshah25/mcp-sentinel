@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from sentinel.api.app import create_app
@@ -151,3 +152,23 @@ def test_api_ttl_bounds_and_cli_remote_host_guard(tmp_path: Path) -> None:
     )
     assert cli_res.returncode == ExitCode.CONFIG
     assert "not loopback" in cli_res.stderr
+
+
+def test_token_manager_posix_permission_failure_raises_config_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from sentinel.api.auth import TokenManager
+    from sentinel.core.errors import ConfigError
+
+    token_file = tmp_path / ".api_token"
+    token_file.write_text("existing-token\n", encoding="utf-8")
+
+    monkeypatch.setattr("sentinel.api.auth.os.name", "posix")
+
+    def _fail_chmod(_path: Path, _mode: int) -> None:
+        raise OSError("chmod denied")
+
+    monkeypatch.setattr("sentinel.api.auth.os.chmod", _fail_chmod)
+
+    with pytest.raises(ConfigError, match="failed to restrict API token permissions"):
+        TokenManager(tmp_path)
