@@ -19,10 +19,15 @@ class TokenManager:
         data_dir.mkdir(parents=True, exist_ok=True)
         self._token = self._load_or_create()
 
+    def _restrict_permissions(self) -> None:
+        with contextlib.suppress(OSError):
+            os.chmod(self.token_path, 0o600)
+
     def _load_or_create(self) -> str:
         if self.token_path.exists():
             tok = self.token_path.read_text(encoding="utf-8").strip()
             if tok:
+                self._restrict_permissions()
                 return tok
         return self.rotate()
 
@@ -30,8 +35,7 @@ class TokenManager:
         """Generate a new random token and persist it with restrictive permissions."""
         tok = secrets.token_urlsafe(32)
         self.token_path.write_text(tok + "\n", encoding="utf-8")
-        with contextlib.suppress(OSError):
-            os.chmod(self.token_path, 0o600)
+        self._restrict_permissions()
         self._token = tok
         return tok
 
