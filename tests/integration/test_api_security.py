@@ -174,28 +174,19 @@ def test_token_manager_posix_permission_failure_raises_config_error(
         TokenManager(tmp_path)
 
 
-def test_token_manager_posix_repairs_existing_permissive_token(
-    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    from types import SimpleNamespace
+def test_token_manager_posix_repairs_existing_permissive_token(tmp_path: Path) -> None:
+    import os
+    import stat
+
+    if os.name != "posix":
+        pytest.skip("POSIX file mode semantics required")
 
     from sentinel.api.auth import TokenManager
 
     token_file = tmp_path / ".api_token"
     token_file.write_text("existing-token-value\n", encoding="utf-8")
-
-    observed_mode = [0o100644]
-    monkeypatch.setattr("sentinel.api.auth.os.name", "posix")
-    monkeypatch.setattr(
-        "sentinel.api.auth.os.chmod",
-        lambda _p, mode: observed_mode.__setitem__(0, 0o100000 | mode),
-    )
-    monkeypatch.setattr(
-        Path,
-        "stat",
-        lambda self: SimpleNamespace(st_mode=observed_mode[0]),
-    )
+    os.chmod(token_file, 0o644)
 
     mgr = TokenManager(tmp_path)
     assert mgr.verify("existing-token-value")
-    assert (observed_mode[0] & 0o777) == 0o600
+    assert stat.S_IMODE(token_file.stat().st_mode) == 0o600
