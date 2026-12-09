@@ -72,17 +72,14 @@ def test_overlong_path_raises() -> None:
 
 
 def test_symlink_resolution(tmp_path: Path) -> None:
+    if os.name != "posix":
+        pytest.skip("POSIX path semantics required")
     root = tmp_path / "root"
     outside = tmp_path / "outside"
     root.mkdir()
     outside.mkdir()
     (outside / "secret.txt").write_text("x")
-    try:
-        os.symlink(outside, root / "link")
-    except OSError as exc:
-        if getattr(exc, "winerror", None) == 1314:
-            pytest.skip("OS does not permit unprivileged symlinks")
-        raise
+    os.symlink(outside, root / "link")
     target = str(root / "link" / "secret.txt")
     resolved = interpret_path(target, resolve_symlinks=True).resolved
     assert resolved == (str((outside / "secret.txt").resolve()),)

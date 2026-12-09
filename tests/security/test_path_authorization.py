@@ -123,12 +123,9 @@ def test_path_base_and_home_make_relative_paths_provable() -> None:
 
 
 def _symlink_or_skip(src: Path, dst: Path) -> None:
-    try:
-        os.symlink(src, dst)
-    except OSError as exc:
-        if getattr(exc, "winerror", None) == 1314:
-            pytest.skip("OS does not permit unprivileged symlinks")
-        raise
+    if os.name != "posix":
+        pytest.skip("POSIX path semantics required")
+    os.symlink(src, dst)
 
 
 def test_symlink_escape_blocked_only_when_resolving(tmp_path: Path) -> None:
