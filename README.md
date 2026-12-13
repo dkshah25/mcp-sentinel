@@ -125,6 +125,7 @@ Open `http://127.0.0.1:5173` and paste the token from `.sentinel/.api_token`.
 - [Deterministic Replay](docs/replay.md)
 - [Local API](docs/api.md) & [Dashboard](docs/dashboard.md)
 - [Security Audit](docs/security-audit.md) & [Release Readiness](docs/release-readiness.md)
+- [![M8ven Score](https://m8ven.ai/badge/mcp/dkshah25/mcp-sentinel)](https://m8ven.ai/mcp/dkshah25/mcp-sentinel?s=readme)
 
 ## Governance
 
