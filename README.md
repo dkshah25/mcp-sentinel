@@ -130,6 +130,7 @@ Open `http://127.0.0.1:5173` and paste the token from `.sentinel/.api_token`.
 
 - [Contributing](CONTRIBUTING.md)
 - [Security Policy](SECURITY.md)
+- [Privacy Policy](PRIVACY.md)
 - [Code of Conduct](CODE_OF_CONDUCT.md)
 - [Changelog](CHANGELOG.md)
 - [License (MIT)](LICENSE)
