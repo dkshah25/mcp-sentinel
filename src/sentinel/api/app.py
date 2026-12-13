@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from sentinel import __version__
 from sentinel.api.auth import TokenManager
+from sentinel.api.rate_limit import RateLimitMiddleware
 from sentinel.approvals.store import ApprovalStore
 from sentinel.attack_lab.runner import run_attack_mutations, run_benchmark
 from sentinel.attack_lab.scenarios import builtin_scenarios
@@ -69,6 +70,11 @@ def create_app(config: SentinelConfig | None = None) -> FastAPI:
     app = FastAPI(title="MCP Sentinel API", version=__version__)
     app.state.token_manager = tokens
 
+    app.add_middleware(
+        RateLimitMiddleware,
+        max_requests=120,
+        window_seconds=60.0,
+    )
     app.add_middleware(
         CORSMiddleware,
         allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
